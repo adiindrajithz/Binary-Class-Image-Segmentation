@@ -1,6 +1,6 @@
-# Binary Image Segmentation – Modular Python Project
+# Binary Image Segmentation
 
-Binary segmentation of people from background using four deep-learning architectures:
+Binary segmentation of people from background using four deep learning architectures:
 **MobileNetV3-UNet · FPN · SAM 2 · FCN (ResNet50)**
 
 ---
@@ -12,7 +12,7 @@ Binary Image Segmentation/
 │
 ├── src/                          # Reusable Python modules
 │   ├── __init__.py
-│   ├── config.py                 # Centralised hyper-parameters & paths
+│   ├── config.py                 # Centralised hyper parameters & paths
 │   ├── dataset.py                # Dataset classes & DataLoader factories
 │   ├── models.py                 # All model architectures
 │   ├── trainer.py                # Training loops, early stopping, plots
@@ -28,13 +28,13 @@ Binary Image Segmentation/
 ├── SegmentationClass/            # Original colour masks   (unchanged)
 ├── Visualizations/               # Visualisation outputs   (unchanged)
 │
-├── checkpoints/                  # Saved model weights (auto-created)
+├── checkpoints/                  # Saved model weights (auto created)
 │   ├── MobileNetV3UNet.pth
 │   ├── fpn_model.pth
 │   ├── sam2_model.pth
 │   └── fcn_model.pth
 │
-├── outputs/                      # Any extra outputs (auto-created)
+├── outputs/                      # Any extra outputs (auto created)
 │
 ├── imageSegmentation_refactored.ipynb  # ← USE THIS NOTEBOOK
 ├── imageSegmentation.ipynb             # Original notebook (kept for reference)
@@ -114,6 +114,8 @@ All models return `{"out": logits}` for a uniform interface.
 ---
 
 ## Quick Start (Local)
+
+> **Python:** Requires **Python 3.12+** (built and tested with **Python 3.12.10**).
 
 ### Using `uv` (Recommended)
 
@@ -251,6 +253,12 @@ python cli.py evaluate --help
 ## Data
 
 Original Dataset: https://www.kaggle.com/datasets/kooaslansefat/uav-segmentation-aeroscapes
+
+> [!NOTE]
+For the training, I have not directly used the original dataset. Instead, I have followed the below steps to create a new dataset.
+>- Get 1000 images that have the high human pixels randomly from the original dataset along with their mask images.
+>- Convert those images into grayscaled version and save them in the `grayscaleImages` folder.
+
 
 | Folder | Contents |
 |---|---|
