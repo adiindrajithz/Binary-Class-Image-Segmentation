@@ -1,3 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "binary-image-segmentation"
+version = "0.1.0"
+description = "Binary segmentation of people from background using MobileNetV3-UNet, FPN, SAM 2, and FCN."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "matplotlib>=3.7.0",
+    "pillow>=10.0.0",
+    "segmentation-models-pytorch>=0.3.3",
+]
+
+[project.scripts]
+seg = "cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+force-include = { "cli.py" = "cli.py" }
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu126", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+torchvision = [
+    { index = "pytorch-cu126", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
 [tool.ruff]
 target-version = "py312"
 line-length = 100

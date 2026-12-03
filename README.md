@@ -19,8 +19,6 @@ Binary Image Segmentation/
 │   ├── metrics.py                # IoU, precision/recall/dice, eval loops
 │   └── visualise.py              # Inference plots, benchmark bar chart
 │
-├── data/                         # (placeholder – datasets stay in grayscaleImages/)
-│
 ├── grayscaleImages/              # IMAGE DATASET  (unchanged)
 │   ├── images/                   # Input images  (*.jpg)
 │   ├── masks/                    # Binary masks  (*.png, 0 = background, 255 = person)
@@ -41,6 +39,8 @@ Binary Image Segmentation/
 ├── imageSegmentation_refactored.ipynb  # ← USE THIS NOTEBOOK
 ├── imageSegmentation.ipynb             # Original notebook (kept for reference)
 ├── cli.py                              # Command-line interface (argparse)
+├── pyproject.toml                      # Project metadata, uv & Ruff config
+├── uv.lock                             # Locked dependencies for uv
 ├── requirements.txt
 └── README.md
 ```
@@ -114,6 +114,26 @@ All models return `{"out": logits}` for a uniform interface.
 ---
 
 ## Quick Start (Local)
+
+### Using `uv` (Recommended)
+
+```bash
+# Create .venv and install all locked dependencies (including CUDA PyTorch)
+uv sync
+
+# Run CLI commands inside the uv environment
+uv run cli.py list-models
+uv run cli.py data-info
+uv run cli.py train --model unet --epochs 50
+
+# Or use the installed script entry point
+uv run seg list-models
+
+# Build wheel and sdist packages into dist/
+uv build
+```
+
+### Using `pip`
 
 ```bash
 # Install dependencies

@@ -1,16 +1,25 @@
-# Ignore datasets, models, and environments
-data/
-*.csv
-*.pkl
-*.h5
-*.pt
+# Environments & caches
 .venv/
 .ruff_cache/
-__pycache__/
+*.pyc
+.ipynb_checkpoints/
 
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Datasets & outputs
 grayscaleImages/
 JPEGImages/
 SegmentationClass/
 Visualizations/
+outputs/
+*.csv
+
+# Models & checkpoints
+checkpoints/
 *.pth
-select_and_convert.py 
+*.pt
+*.pkl
+*.h5
