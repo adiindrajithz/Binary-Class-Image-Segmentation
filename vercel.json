@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "web",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://YOUR-USERNAME-YOUR-SPACE.hf.space/api/$1"
+    }
+  ]
+}

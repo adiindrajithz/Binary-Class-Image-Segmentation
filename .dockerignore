@@ -1,0 +1,16 @@
+.git
+.venv
+.ruff_cache
+__pycache__
+*.pyc
+.ipynb_checkpoints
+grayscaleImages
+JPEGImages
+SegmentationClass
+Visualizations
+outputs
+*.csv
+*.ipynb
+build
+dist
+*.egg-info
