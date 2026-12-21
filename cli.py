@@ -88,7 +88,12 @@ def _load_checkpoint(ckpt_path, device):
     with contextlib.suppress(AttributeError):
         torch.serialization.add_safe_globals(safe_classes)
 
-    return torch.load(ckpt_path, map_location=device, weights_only=False)
+    model = torch.load(ckpt_path, map_location=device, weights_only=False)
+    # Backfill attribute added in segmentation-models-pytorch >= 0.6 for older pickled checkpoints
+    inner = getattr(model, "model", None)
+    if inner is not None and not hasattr(inner, "_is_encoder_frozen"):
+        inner._is_encoder_frozen = False
+    return model
 
 
 def _load_data(image_dir: str | None, mask_dir: str | None, seed: int, img_size: tuple[int, int]):
