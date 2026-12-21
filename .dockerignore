@@ -9,6 +9,7 @@ JPEGImages
 SegmentationClass
 Visualizations
 outputs
+checkpoints
 *.csv
 *.ipynb
 build

@@ -19,7 +19,12 @@ RUN useradd -m -u 1000 user
 COPY --chown=user:user src ./src
 COPY --chown=user:user cli.py web_server.py ./
 COPY --chown=user:user web ./web
-COPY --chown=user:user checkpoints ./checkpoints
+
+# Download real model checkpoints from GitHub Release (avoids Git LFS pointer files).
+ARG CHECKPOINTS_BASE_URL=https://github.com/adiindrajithz/Binary-Class-Image-Segmentation/releases/download/v1.0
+RUN mkdir -p checkpoints \
+    && python -c "import pathlib, urllib.request; base = '${CHECKPOINTS_BASE_URL}'; [urllib.request.urlretrieve(f'{base}/{name}', pathlib.Path('checkpoints') / name) for name in ['fcn_model.pth', 'fpn_model.pth', 'MobileNetV3UNet.pth', 'sam2_model.pth']]" \
+    && chown -R user:user checkpoints
 
 USER user
 
